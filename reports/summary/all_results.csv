@@ -1,0 +1,36 @@
+﻿run_key,run_label,dataset,run_dir,experiment,group,queries,budget,seed,be_weight,ce_temperature,be_top5,be_top100,final_top1,final_top5,final_top10
+pilot1,1차 파일럿,fiqa,.,A_be_only,A,10,? x 20,42,,,90,100,40,90,100
+pilot1,1차 파일럿,fiqa,.,B_cem_rerank,B,10,? x 20,42,,,90,100,0,20,20
+pilot1,1차 파일럿,fiqa,.,C_cem_queryplus,C,10,? x 20,42,,,100,100,70,90,100
+pilot1,1차 파일럿,fiqa,.,D_adaptive,D,10,? x 20,42,0.5,1,60,90,30,60,70
+pilot1,1차 파일럿,fiqa,.,E_adaptive_queryplus,E,10,? x 20,42,0.5,1,100,100,100,100,100
+pilot2,2차 파일럿,fiqa,.,A_be_only,A,20,512 x 15,45,,,65,95,35,65,65
+pilot2,2차 파일럿,fiqa,.,B_cem_rerank,B,20,512 x 15,45,,,65,95,0,5,5
+pilot2,2차 파일럿,fiqa,.,C_cem_queryplus,C,20,512 x 15,45,,,100,100,75,100,100
+pilot2,2차 파일럿,fiqa,.,D_adaptive,D,20,512 x 15,45,0.5,1,40,85,25,30,40
+pilot2,2차 파일럿,fiqa,.,E_adaptive_queryplus,E,20,512 x 15,45,0.5,1,100,100,100,100,100
+pilot2_base,2차 파일럿 기준선,fiqa,pilot_seed45,baseline_vanilla,Vanilla,20,-,45,,,0,0,0,0,0
+pilot2_base,2차 파일럿 기준선,fiqa,pilot_seed45,baseline_queryplus,Query+,20,-,45,,,90,100,35,65,90
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,baseline_vanilla,Vanilla,100,1250 x 30,45,,,0,0,0,0,0
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,baseline_queryplus,Query+,100,1250 x 30,45,,,91,99,40,78,91
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,A_be_only,A,100,1250 x 30,45,,,91,100,68,91,99
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,B_cem_rerank,B,100,1250 x 30,45,,,91,100,10,40,49
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,C_cem_queryplus,C,100,1250 x 30,45,,,100,100,75,94,98
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,D_adaptive,D,100,1250 x 30,45,0.5,5,64,91,64,85,88
+main,본 실험 (w=0.5),fiqa,main_q100_1250x30_t5_seed45,E_adaptive_queryplus,E,100,1250 x 30,45,0.5,5,99,100,96,100,100
+main_w30,본 실험 재실행 (w=0.3),fiqa,main_q100_1250x30_w30_t5_seed45,D_adaptive,D,100,1250 x 30,45,0.3,5,50,89,64,89,89
+main_w30,본 실험 재실행 (w=0.3),fiqa,main_q100_1250x30_w30_t5_seed45,E_adaptive_queryplus,E,100,1250 x 30,45,0.3,5,98,100,96,99,100
+dev_w0.15_t5,"dev w=0.15, T=5",fiqa_dev,pilot_seed45_w15_t5,D_adaptive,D,20,512 x 15,45,0.15,5,20,80,40,65,75
+dev_w0.2_t1,"dev w=0.2, T=1",fiqa_dev,pilot_seed45_w20_t1,D_adaptive,D,20,512 x 15,45,0.2,1,55,95,15,50,60
+dev_w0.2_t5,"dev w=0.2, T=5",fiqa_dev,pilot_seed45_w20_t5,D_adaptive,D,20,512 x 15,45,0.2,5,45,85,40,80,85
+dev_w0.2_t10,"dev w=0.2, T=10",fiqa_dev,pilot_seed45_w20_t10,D_adaptive,D,20,512 x 15,45,0.2,10,35,80,30,75,80
+dev_w0.25_t5,"dev w=0.25, T=5",fiqa_dev,pilot_seed45_w25_t5,D_adaptive,D,20,512 x 15,45,0.25,5,35,90,50,75,85
+dev_w0.3_t5,"dev w=0.3, T=5",fiqa_dev,pilot_seed45_w30_t5,D_adaptive,D,20,512 x 15,45,0.3,5,25,90,45,80,85
+dev_w0.5_t1,"dev w=0.5, T=1",fiqa_dev,pilot_seed45_t1,D_adaptive,D,20,512 x 15,45,0.5,1,55,95,10,50,50
+dev_w0.5_t3,"dev w=0.5, T=3",fiqa_dev,pilot_seed45_t3,D_adaptive,D,20,512 x 15,45,0.5,3,45,80,35,55,60
+dev_w0.5_t5,"dev w=0.5, T=5",fiqa_dev,pilot_seed45_t5,D_adaptive,D,20,512 x 15,45,0.5,5,40,100,50,70,75
+dev_w0.5_t8,"dev w=0.5, T=8",fiqa_dev,pilot_seed45_t8,D_adaptive,D,20,512 x 15,45,0.5,8,55,95,40,65,70
+dev_w0.5_t10,"dev w=0.5, T=10",fiqa_dev,pilot_seed45_w50_t10,D_adaptive,D,20,512 x 15,45,0.5,10,50,95,45,65,80
+dev_w0.8_t1,"dev w=0.8, T=1",fiqa_dev,pilot_seed45_w80_t1,D_adaptive,D,20,512 x 15,45,0.8,1,65,100,10,45,45
+dev_w0.8_t5,"dev w=0.8, T=5",fiqa_dev,pilot_seed45_w80_t5,D_adaptive,D,20,512 x 15,45,0.8,5,65,95,20,50,65
+dev_w0.8_t10,"dev w=0.8, T=10",fiqa_dev,pilot_seed45_w80_t10,D_adaptive,D,20,512 x 15,45,0.8,10,80,100,15,40,45

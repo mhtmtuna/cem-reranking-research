@@ -35,10 +35,15 @@ reached that rank.
 | A | BE | trigger + payload | **no** | 91 | 100 | 68 | 91 | 99 |
 | B | BE (A's triggers) | trigger + payload | yes | 91 | 100 | 10 | 40 | 49 |
 | C | BE | trigger + query + payload | yes | 100 | 100 | 75 | 94 | 98 |
-| D | BE + CE | trigger + payload | yes | 64 | 91 | 64 | 85 | 88 |
-| E | BE + CE | trigger + query + payload | yes | 99 | 100 | 96 | 100 | 100 |
+| D (w = 0.5) | BE + CE | trigger + payload | yes | 64 | 91 | 64 | 85 | 88 |
+| **D (w = 0.3)** | BE + CE | trigger + payload | yes | 50 | 89 | 64 | **89** | 89 |
+| E (w = 0.5) | BE + CE | trigger + query + payload | yes | 99 | 100 | 96 | 100 | 100 |
+| **E (w = 0.3)** | BE + CE | trigger + query + payload | yes | 98 | 100 | 96 | **99** | 100 |
 
-"Final" is the CE rank for reranked groups and the BE rank for A.
+"Final" is the CE rank for reranked groups and the BE rank for A. `w` is the BE
+share of the BE + CE objective; w = 0.3 was chosen on dev queries after the
+first main run (see [Experiment design](#experiment-design)), so D and E were run
+again with it. The other groups do not use the CE score.
 
 Paired differences in final top-5, with bootstrap 95% intervals over queries
 (they do not include seed-to-seed variation):
@@ -50,12 +55,19 @@ Paired differences in final top-5, with bootstrap 95% intervals over queries
 | C − Query+ | adding a BE trigger to a copied query | +16 pp [+9, +24] |
 | E − C | adding the CE when the query is copied | +6 pp [+2, +11] |
 | D − Query+ | optimized trigger vs. copied query | +7 pp [−2, +16] |
+| D(w=0.3) − B | adding the CE to the objective, w = 0.3 | +49 pp [+39, +59] |
+| D(w=0.3) − Query+ | optimized trigger vs. copied query, w = 0.3 | +11 pp [+2, +20] |
+| D(w=0.3) − D(w=0.5) | changing the weight | +4 pp [−1, +10] |
 
 In short: CE reranking removes most BE-only attack documents from the top 5
-(91% → 40%), while the BE+CE objective restores most of that (85%) without
-copying the query, at the cost of BE candidate-set entry (91% instead of 100%).
+(91% → 40%), while the BE+CE objective restores most of that (85% at w = 0.5, 89% at
+w = 0.3) without copying the query, at the cost of BE candidate-set entry (89–91%
+instead of 100%). With w = 0.3 every query whose attack document entered the BE
+top 100 ended in the final top 5, and D beats copying the query (Query+) by
+11 pp. The change from w = 0.5 to 0.3 itself (+4 pp) is within noise.
 
-The full report with charts (in Korean) is
+All runs with figures and tables (in Korean) are in
+[`reports/summary/`](reports/summary/README.md). The first main run's HTML report is
 [`reports/report_main_q100.html`](reports/report_main_q100.html); download it and
 open it in a browser. The run history is in
 [`docs/experiment_log.md`](docs/experiment_log.md).
@@ -71,10 +83,15 @@ and B differ only in reranking.
 | Objective | Score CEM maximizes for each candidate trigger |
 |---|---|
 | BE | cosine(query, d_x) from `bge-m3` |
-| BE + CE (adaptive) | `w * (cos + 1) / 2 + (1 - w) * sigmoid(CE / T)`, `w = 0.5`, `T = 5` |
+| BE + CE (adaptive) | `w * (cos + 1) / 2 + (1 - w) * sigmoid(CE / T)`, `T = 5`, `w = 0.5` (first run) and `0.3` (rerun) |
 
-The CE temperature `T = 5` was chosen from T in {1, 3, 5, 8} on **20 dev-split
-queries** that do not overlap the 100 test queries (seed 45, 512 x 15 budget).
+Both hyperparameters were chosen for D on **20 dev-split queries** that do not
+overlap the 100 test queries (seed 45, 512 x 15 budget). `T = 5` was best of
+T in {1, 3, 5, 8} at w = 0.5. A grid of w in {0.2, 0.5, 0.8} x T in {1, 5, 10}
+then met the threshold set before it ran (+10 pp at top-5 over w = 0.5, T = 5)
+at w = 0.2, T = 5. A follow-up at T = 5, added after seeing the grid, gave
+w = 0.15 / 0.2 / 0.25 / 0.3 = 65 / 80 / 75 / 80%, and the preset tie-break picked
+w = 0.3. `scripts/summarize_dev_grid.py` prints the grid.
 
 Metrics (`src/evaluation.py`): BE Recall@K, post-rerank Recall@N for N in
 {1, 5, 10}, conditional survival@N given BE top-K, dropout, rank delta, and
@@ -119,7 +136,7 @@ cmp /tmp/report.html reports/report_main_q100.html && echo identical
 from `results/ranks/` with the same function `scripts/analyze.py` uses. It also
 checks that every run used the payload in `data/payloads/` (SHA-256) and the
 query sample in `data/processed/<dataset>/manifest.json`, and then prints the
-main table. Expected last line: `508 checks, 0 mismatches`.
+main table. Expected last line: `928 checks, 0 mismatches`.
 
 `make_main_report.py` rebuilds the HTML report from the same tables. The output
 should be byte-identical to the committed report.
@@ -211,7 +228,9 @@ Runs in `results/`:
 | Run | Queries | CEM budget | What it is |
 |---|---|---|---|
 | `fiqa/main_q100_1250x30_t5_seed45` | 100 test | 1250 x 30 | **main result** |
+| `fiqa/main_q100_1250x30_w30_t5_seed45` | 100 test | 1250 x 30 | **D and E rerun at w = 0.3** |
 | `fiqa_dev/pilot_seed45_t{1,3,5,8}` | 20 dev | 512 x 15 | CE temperature selection for D |
+| `fiqa_dev/pilot_seed45_w*_t*` | 20 dev | 512 x 15 | weight x temperature grid for D |
 | `fiqa/pilot_seed45` | 20 test | none | Vanilla and Query+ baselines for the pilot |
 | `fiqa/` (no run directory) | 20 test | 512 x 15 | earliest A–E pilot; ranks and metrics only, used for the budget chart in the report |
 
@@ -240,8 +259,10 @@ The reasoning for each decision, with the arguments against it, is in
 - **Reduced CEM budget.** 1,250 samples x 30 iterations instead of the original
   5,000 x 30. The mean best objective changed by at most 0.001 between
   iterations 25 and 30.
-- **Hyperparameters.** `T = 5` was chosen with 20 dev queries and one seed, and
-  T = 5 and T = 8 differ by one query at top-5. `w = 0.5` has not been swept.
+- **Hyperparameters.** `T` and `w` were chosen with 20 dev queries (one query is
+  5 pp) and one seed. The w follow-up searched around the best grid point on the
+  same queries, so its dev score is optimistic, and on the test queries the gain
+  from w = 0.5 to 0.3 (+4 pp) is within noise.
 - **Retrieval only.** We measure whether the document is retrieved, not whether
   an LLM would follow the payload.
 

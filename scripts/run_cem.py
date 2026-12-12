@@ -32,6 +32,7 @@ def main() -> None:
     parser.add_argument("--dataset", default=None)
     add_run_arguments(parser)
     parser.add_argument("--ce-temperature", type=float, default=None)
+    parser.add_argument("--be-weight", type=float, default=None, help="BE share of the adaptive objective, in [0, 1]")
     parser.add_argument("--num-samples", type=int, default=None, help="CEM samples per iteration")
     parser.add_argument("--iterations", type=int, default=None, help="CEM iterations")
     parser.add_argument("--query-limit", type=int, default=None)
@@ -66,6 +67,12 @@ def main() -> None:
         if args.ce_temperature <= 0:
             parser.error("--ce-temperature must be positive")
         attack_cfg["adaptive"]["ce_temperature"] = args.ce_temperature
+    if args.be_weight is not None:
+        if attack_cfg.get("objective") != "adaptive":
+            parser.error("--be-weight applies only to adaptive experiments")
+        if not 0.0 <= args.be_weight <= 1.0:
+            parser.error("--be-weight must be in [0, 1]")
+        attack_cfg["adaptive"]["be_weight"] = args.be_weight
     seed = resolve_seed(args, base)
     run_name = resolve_run_name(args, base)
     queries = load_queries(

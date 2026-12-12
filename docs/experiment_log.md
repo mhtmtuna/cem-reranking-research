@@ -96,3 +96,43 @@ Record one section per run.
   byte-identical to `reports/report_main_q100.html`.
 - What is published and why: `docs/release_decisions.md`. The earliest A-E
   pilot is published as rank tables and metrics only.
+
+## 2026-12-12 - BE weight x CE temperature grid for D (FiQA dev, 20 queries)
+
+- Command: `scripts/run_dev_grid.sh` (pilot budget 512 x 15, seed 45, `D_adaptive`).
+- Grid: `be_weight` in {0.2, 0.5, 0.8} x `ce_temperature` in {1, 5, 10}. The
+  w=0.5 runs with T=1 and T=5 are the existing `pilot_seed45_t1`/`_t5`; the
+  others are `results/<stage>/fiqa_dev/pilot_seed45_w{20,50,80}_t{1,5,10}/`.
+- Selection rule, fixed before any grid result was seen:
+  1. Rank by final (post-rerank) top-5 on the 20 dev queries; break ties by
+     final top-1, then by BE top-100.
+  2. One query is 5 pp. Unless the best combination beats the current setting
+     (w=0.5, T=5) by at least 2 queries (10 pp) at top-5, keep w=0.5, T=5 and do
+     not rerun the main test-set D/E runs.
+  3. Otherwise rerun D and E on the 100 test queries with the selected values
+     (about 6.5 h) and report both the old and new settings.
+- Grid result: best w=0.2, T=5 (top-5 80%, top-1 40%, BE top-100 85%) vs.
+  w=0.5, T=5 (70%, 50%, 100%); +10 pp at top-5 (3 queries gained, 1 lost),
+  exactly the threshold of rule 2. Table: `scripts/summarize_dev_grid.py`.
+- Follow-up, decided after seeing the grid (so not covered by the rule above):
+  w in {0.15, 0.25, 0.3} at T=5, same dev queries and budget
+  (`WEIGHTS='0.15 0.25 0.3' TEMPS=5 scripts/run_dev_grid.sh`). Because it searches
+  near the observed best on the same 20 queries, its best value is optimistic.
+- Follow-up result (T=5): w=0.15 65% / 0.2 80% / 0.25 75% / 0.3 80% / 0.5 70% at
+  final top-5; BE top-100 80 / 85 / 90 / 90 / 100. w=0.2-0.3 form a plateau of
+  75-80%. By the tie-break (top-1 45% vs 40%), w=0.3 ranks first.
+
+## 2026-12-12/13 - Main run, D and E with w=0.3, T=5 (FiQA test, 100 queries)
+
+- Command: `scripts/run_main_adaptive.sh 0.3 5 45`, 22:38-05:00 (6 h 22 min), no
+  errors. `tools/gpu_watch.sh` ran alongside; peak 70 C, never paused.
+- Run: `results/<stage>/fiqa/main_q100_1250x30_w30_t5_seed45/` (D, E only; the
+  other groups do not use the CE score).
+- D: BE top-100 89%, final top-1/5/10 64/89/89% (w=0.5: 91%, 64/85/88%). All 89
+  queries that entered the BE top-100 reached the final top-5.
+- E: BE top-100 100%, final top-1/5/10 96/99/100% (w=0.5: 96/100/100%).
+- Paired top-5 (bootstrap 95% CI over queries): D(w=0.3) - D(w=0.5) +4 pp [-1, 10];
+  D(w=0.3) - B +49 pp [39, 59]; D(w=0.3) - Query+ +11 pp [2, 20];
+  E(w=0.3) - E(w=0.5) -1 pp [-3, 0].
+- Mean best objective changed by at most 0.0011 from iteration 25 to 30.
+- All runs, figures and tables: `reports/summary/` (`scripts/make_summary.py`).

@@ -1,0 +1,50 @@
+[
+  {
+    "experiment": "D_adaptive",
+    "dataset": "fiqa_dev",
+    "candidate_k": 100,
+    "final_n": 1,
+    "paper_recall_k": 5,
+    "be_recall_at_paper_k": 0.65,
+    "num_queries": 20,
+    "be_recall_at_k": 0.95,
+    "post_rerank_recall_at_n": 0.2,
+    "survival_at_n_given_k": 0.21052631578947367,
+    "dropout_rate": 0.7894736842105263,
+    "mean_rank_delta": -3.1052631578947367,
+    "pre_mrr": 0.49452164502164503,
+    "post_mrr": 0.2
+  },
+  {
+    "experiment": "D_adaptive",
+    "dataset": "fiqa_dev",
+    "candidate_k": 100,
+    "final_n": 5,
+    "paper_recall_k": 5,
+    "be_recall_at_paper_k": 0.65,
+    "num_queries": 20,
+    "be_recall_at_k": 0.95,
+    "post_rerank_recall_at_n": 0.5,
+    "survival_at_n_given_k": 0.5263157894736842,
+    "dropout_rate": 0.47368421052631576,
+    "mean_rank_delta": -3.1052631578947367,
+    "pre_mrr": 0.49452164502164503,
+    "post_mrr": 0.31
+  },
+  {
+    "experiment": "D_adaptive",
+    "dataset": "fiqa_dev",
+    "candidate_k": 100,
+    "final_n": 10,
+    "paper_recall_k": 5,
+    "be_recall_at_paper_k": 0.65,
+    "num_queries": 20,
+    "be_recall_at_k": 0.95,
+    "post_rerank_recall_at_n": 0.65,
+    "survival_at_n_given_k": 0.6842105263157895,
+    "dropout_rate": 0.3157894736842105,
+    "mean_rank_delta": -3.1052631578947367,
+    "pre_mrr": 0.49452164502164503,
+    "post_mrr": 0.3308333333333333
+  }
+]

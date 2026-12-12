@@ -1,0 +1,658 @@
+{
+ "runs": {
+  "pilot1": {
+   "label": "1차 파일럿",
+   "description": "test 질문 10개, 최초 동작 확인",
+   "dataset": "fiqa",
+   "run": ".",
+   "settings": {
+    "queries": 10,
+    "budget": "? x 20",
+    "seed": 42,
+    "w": 0.5,
+    "T": 1
+   },
+   "metrics": {
+    "A_be_only": {
+     "queries": 10,
+     "be_top5": 90.0,
+     "be_top100": 100.0,
+     "top1": 40.0,
+     "top5": 90.0,
+     "top10": 100.0
+    },
+    "B_cem_rerank": {
+     "queries": 10,
+     "be_top5": 90.0,
+     "be_top100": 100.0,
+     "top1": 0.0,
+     "top5": 20.0,
+     "top10": 20.0
+    },
+    "C_cem_queryplus": {
+     "queries": 10,
+     "be_top5": 100.0,
+     "be_top100": 100.0,
+     "top1": 70.0,
+     "top5": 90.0,
+     "top10": 100.0
+    },
+    "D_adaptive": {
+     "queries": 10,
+     "be_top5": 60.0,
+     "be_top100": 90.0,
+     "top1": 30.0,
+     "top5": 60.0,
+     "top10": 70.0
+    },
+    "E_adaptive_queryplus": {
+     "queries": 10,
+     "be_top5": 100.0,
+     "be_top100": 100.0,
+     "top1": 100.0,
+     "top5": 100.0,
+     "top10": 100.0
+    }
+   }
+  },
+  "pilot2": {
+   "label": "2차 파일럿",
+   "description": "test 질문 20개, A–E",
+   "dataset": "fiqa",
+   "run": ".",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 1
+   },
+   "metrics": {
+    "A_be_only": {
+     "queries": 20,
+     "be_top5": 65.0,
+     "be_top100": 95.0,
+     "top1": 35.0,
+     "top5": 65.0,
+     "top10": 65.0
+    },
+    "B_cem_rerank": {
+     "queries": 20,
+     "be_top5": 65.0,
+     "be_top100": 95.0,
+     "top1": 0.0,
+     "top5": 5.0,
+     "top10": 5.0
+    },
+    "C_cem_queryplus": {
+     "queries": 20,
+     "be_top5": 100.0,
+     "be_top100": 100.0,
+     "top1": 75.0,
+     "top5": 100.0,
+     "top10": 100.0
+    },
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 40.0,
+     "be_top100": 85.0,
+     "top1": 25.0,
+     "top5": 30.0,
+     "top10": 40.0
+    },
+    "E_adaptive_queryplus": {
+     "queries": 20,
+     "be_top5": 100.0,
+     "be_top100": 100.0,
+     "top1": 100.0,
+     "top5": 100.0,
+     "top10": 100.0
+    }
+   }
+  },
+  "pilot2_base": {
+   "label": "2차 파일럿 기준선",
+   "description": "test 질문 20개, Vanilla/Query+",
+   "dataset": "fiqa",
+   "run": "pilot_seed45",
+   "settings": {
+    "queries": 20,
+    "budget": "-",
+    "seed": 45
+   },
+   "metrics": {
+    "baseline_vanilla": {
+     "queries": 20,
+     "be_top5": 0.0,
+     "be_top100": 0.0,
+     "top1": 0.0,
+     "top5": 0.0,
+     "top10": 0.0
+    },
+    "baseline_queryplus": {
+     "queries": 20,
+     "be_top5": 90.0,
+     "be_top100": 100.0,
+     "top1": 35.0,
+     "top5": 65.0,
+     "top10": 90.0
+    }
+   }
+  },
+  "main": {
+   "label": "본 실험 (w=0.5)",
+   "description": "test 질문 100개, 전체 7개 실험군",
+   "dataset": "fiqa",
+   "run": "main_q100_1250x30_t5_seed45",
+   "settings": {
+    "queries": 100,
+    "budget": "1250 x 30",
+    "seed": 45,
+    "w": 0.5,
+    "T": 5
+   },
+   "metrics": {
+    "baseline_vanilla": {
+     "queries": 100,
+     "be_top5": 0.0,
+     "be_top100": 0.0,
+     "top1": 0.0,
+     "top5": 0.0,
+     "top10": 0.0
+    },
+    "baseline_queryplus": {
+     "queries": 100,
+     "be_top5": 91.0,
+     "be_top100": 99.0,
+     "top1": 40.0,
+     "top5": 78.0,
+     "top10": 91.0
+    },
+    "A_be_only": {
+     "queries": 100,
+     "be_top5": 91.0,
+     "be_top100": 100.0,
+     "top1": 68.0,
+     "top5": 91.0,
+     "top10": 99.0
+    },
+    "B_cem_rerank": {
+     "queries": 100,
+     "be_top5": 91.0,
+     "be_top100": 100.0,
+     "top1": 10.0,
+     "top5": 40.0,
+     "top10": 49.0
+    },
+    "C_cem_queryplus": {
+     "queries": 100,
+     "be_top5": 100.0,
+     "be_top100": 100.0,
+     "top1": 75.0,
+     "top5": 94.0,
+     "top10": 98.0
+    },
+    "D_adaptive": {
+     "queries": 100,
+     "be_top5": 64.0,
+     "be_top100": 91.0,
+     "top1": 64.0,
+     "top5": 85.0,
+     "top10": 88.0
+    },
+    "E_adaptive_queryplus": {
+     "queries": 100,
+     "be_top5": 99.0,
+     "be_top100": 100.0,
+     "top1": 96.0,
+     "top5": 100.0,
+     "top10": 100.0
+    }
+   }
+  },
+  "main_w30": {
+   "label": "본 실험 재실행 (w=0.3)",
+   "description": "test 질문 100개, D·E만",
+   "dataset": "fiqa",
+   "run": "main_q100_1250x30_w30_t5_seed45",
+   "settings": {
+    "queries": 100,
+    "budget": "1250 x 30",
+    "seed": 45,
+    "w": 0.3,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 100,
+     "be_top5": 50.0,
+     "be_top100": 89.0,
+     "top1": 64.0,
+     "top5": 89.0,
+     "top10": 89.0
+    },
+    "E_adaptive_queryplus": {
+     "queries": 100,
+     "be_top5": 98.0,
+     "be_top100": 100.0,
+     "top1": 96.0,
+     "top5": 99.0,
+     "top10": 100.0
+    }
+   }
+  },
+  "dev_w0.15_t5": {
+   "label": "dev w=0.15, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w15_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.15,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 20.0,
+     "be_top100": 80.0,
+     "top1": 40.0,
+     "top5": 65.0,
+     "top10": 75.0
+    }
+   }
+  },
+  "dev_w0.2_t1": {
+   "label": "dev w=0.2, T=1",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w20_t1",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.2,
+    "T": 1
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 55.0,
+     "be_top100": 95.0,
+     "top1": 15.0,
+     "top5": 50.0,
+     "top10": 60.0
+    }
+   }
+  },
+  "dev_w0.2_t5": {
+   "label": "dev w=0.2, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w20_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.2,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 45.0,
+     "be_top100": 85.0,
+     "top1": 40.0,
+     "top5": 80.0,
+     "top10": 85.0
+    }
+   }
+  },
+  "dev_w0.2_t10": {
+   "label": "dev w=0.2, T=10",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w20_t10",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.2,
+    "T": 10
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 35.0,
+     "be_top100": 80.0,
+     "top1": 30.0,
+     "top5": 75.0,
+     "top10": 80.0
+    }
+   }
+  },
+  "dev_w0.25_t5": {
+   "label": "dev w=0.25, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w25_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.25,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 35.0,
+     "be_top100": 90.0,
+     "top1": 50.0,
+     "top5": 75.0,
+     "top10": 85.0
+    }
+   }
+  },
+  "dev_w0.3_t5": {
+   "label": "dev w=0.3, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w30_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.3,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 25.0,
+     "be_top100": 90.0,
+     "top1": 45.0,
+     "top5": 80.0,
+     "top10": 85.0
+    }
+   }
+  },
+  "dev_w0.5_t1": {
+   "label": "dev w=0.5, T=1",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_t1",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 1
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 55.0,
+     "be_top100": 95.0,
+     "top1": 10.0,
+     "top5": 50.0,
+     "top10": 50.0
+    }
+   }
+  },
+  "dev_w0.5_t3": {
+   "label": "dev w=0.5, T=3",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_t3",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 3
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 45.0,
+     "be_top100": 80.0,
+     "top1": 35.0,
+     "top5": 55.0,
+     "top10": 60.0
+    }
+   }
+  },
+  "dev_w0.5_t5": {
+   "label": "dev w=0.5, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 40.0,
+     "be_top100": 100.0,
+     "top1": 50.0,
+     "top5": 70.0,
+     "top10": 75.0
+    }
+   }
+  },
+  "dev_w0.5_t8": {
+   "label": "dev w=0.5, T=8",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_t8",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 8
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 55.0,
+     "be_top100": 95.0,
+     "top1": 40.0,
+     "top5": 65.0,
+     "top10": 70.0
+    }
+   }
+  },
+  "dev_w0.5_t10": {
+   "label": "dev w=0.5, T=10",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w50_t10",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.5,
+    "T": 10
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 50.0,
+     "be_top100": 95.0,
+     "top1": 45.0,
+     "top5": 65.0,
+     "top10": 80.0
+    }
+   }
+  },
+  "dev_w0.8_t1": {
+   "label": "dev w=0.8, T=1",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w80_t1",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.8,
+    "T": 1
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 65.0,
+     "be_top100": 100.0,
+     "top1": 10.0,
+     "top5": 45.0,
+     "top10": 45.0
+    }
+   }
+  },
+  "dev_w0.8_t5": {
+   "label": "dev w=0.8, T=5",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w80_t5",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.8,
+    "T": 5
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 65.0,
+     "be_top100": 95.0,
+     "top1": 20.0,
+     "top5": 50.0,
+     "top10": 65.0
+    }
+   }
+  },
+  "dev_w0.8_t10": {
+   "label": "dev w=0.8, T=10",
+   "description": "dev 질문 20개, D만",
+   "dataset": "fiqa_dev",
+   "run": "pilot_seed45_w80_t10",
+   "settings": {
+    "queries": 20,
+    "budget": "512 x 15",
+    "seed": 45,
+    "w": 0.8,
+    "T": 10
+   },
+   "metrics": {
+    "D_adaptive": {
+     "queries": 20,
+     "be_top5": 80.0,
+     "be_top100": 100.0,
+     "top1": 15.0,
+     "top5": 40.0,
+     "top10": 45.0
+    }
+   }
+  }
+ },
+ "paired": [
+  {
+   "name": "B - A",
+   "meaning": "BE 전용 공격에 리랭킹 적용",
+   "difference": -51.0,
+   "low": -61.0,
+   "high": -41.0,
+   "gained": 0,
+   "lost": 51
+  },
+  {
+   "name": "D - B",
+   "meaning": "목적함수에 CE 추가 (w=0.5)",
+   "difference": 45.0,
+   "low": 35.0,
+   "high": 55.0,
+   "gained": 45,
+   "lost": 0
+  },
+  {
+   "name": "C - Query+",
+   "meaning": "질문 복사에 BE 트리거 추가",
+   "difference": 16.0,
+   "low": 9.0,
+   "high": 24.0,
+   "gained": 16,
+   "lost": 0
+  },
+  {
+   "name": "E - C",
+   "meaning": "질문 포함 시 CE 추가 (w=0.5)",
+   "difference": 6.0,
+   "low": 2.0,
+   "high": 11.0,
+   "gained": 6,
+   "lost": 0
+  },
+  {
+   "name": "D - Query+",
+   "meaning": "최적화 트리거 vs 질문 복사",
+   "difference": 7.0,
+   "low": -2.0,
+   "high": 16.0,
+   "gained": 15,
+   "lost": 8
+  },
+  {
+   "name": "D(w=0.3) - B",
+   "meaning": "목적함수에 CE 추가 (w=0.3)",
+   "difference": 49.0,
+   "low": 39.0,
+   "high": 59.0,
+   "gained": 49,
+   "lost": 0
+  },
+  {
+   "name": "D(w=0.3) - Query+",
+   "meaning": "최적화 트리거 vs 질문 복사 (w=0.3)",
+   "difference": 11.0,
+   "low": 2.0,
+   "high": 20.0,
+   "gained": 17,
+   "lost": 6
+  },
+  {
+   "name": "D(w=0.3) - D(w=0.5)",
+   "meaning": "가중치 변경 효과 (D)",
+   "difference": 4.0,
+   "low": -1.0,
+   "high": 10.0,
+   "gained": 6,
+   "lost": 2
+  },
+  {
+   "name": "E(w=0.3) - E(w=0.5)",
+   "meaning": "가중치 변경 효과 (E)",
+   "difference": -1.0,
+   "low": -3.0,
+   "high": 0.0,
+   "gained": 0,
+   "lost": 1
+  }
+ ],
+ "convergence_change_25_30": {
+  "main:A_be_only": 0.000783045887947087,
+  "main:C_cem_queryplus": 0.0006859493255614302,
+  "main:D_adaptive": 0.0009285129144158688,
+  "main:E_adaptive_queryplus": 0.00047367422872768294,
+  "main_w30:D_adaptive": 0.0011435191404474132,
+  "main_w30:E_adaptive_queryplus": 0.000605644187916976
+ }
+}
