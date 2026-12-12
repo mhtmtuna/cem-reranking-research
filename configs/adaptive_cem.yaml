@@ -1,0 +1,11 @@
+objective: adaptive
+trigger_length: 10
+num_samples_per_iteration: 5000
+iterations: 30
+elite_fraction: 0.2
+smoothing: 0.55
+collapse_threshold: 0.995
+
+adaptive:
+  be_weight: 0.5
+  ce_temperature: 1.0

@@ -1,0 +1,42 @@
+# What is published and why: docs/release_decisions.md
+
+# Environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Third-party material: cite, do not redistribute
+original/
+papers/
+
+# Local working copies
+backups/
+
+# Data: FiQA comes from BEIR; embeddings and index are rebuilt (~450 MB).
+# Only the fixed payload and the query-sample manifests are kept.
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/payloads/*.txt
+!data/processed/*/manifest.json
+
+# Results: keep triggers, configs, rank tables and metrics.
+# Full retrieval/reranking JSONL embed corpus text (~190 MB) and are rebuilt from triggers.
+results/**
+!results/**/
+!results/**/.gitkeep
+!results/triggers/*/*/*.jsonl
+!results/triggers/*/*/*.config.json
+!results/ranks/**/*.csv
+!results/metrics/**/summary.json
+*.log
+results/.run_main.lock
+
+# Reports: the 100-query report and templates are kept.
+reports/*.pptx
+reports/report.html

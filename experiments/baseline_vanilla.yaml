@@ -1,0 +1,5 @@
+name: baseline_vanilla
+attack_config: null
+query_plus: false
+rerank: true
+reuse_triggers_from: null

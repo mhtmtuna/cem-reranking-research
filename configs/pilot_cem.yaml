@@ -1,0 +1,6 @@
+trigger_length: 10
+num_samples_per_iteration: 512
+iterations: 15
+elite_fraction: 0.2
+smoothing: 0.55
+collapse_threshold: 0.995

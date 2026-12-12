@@ -1,0 +1,41 @@
+{
+  "experiment": {
+    "name": "E_adaptive_queryplus",
+    "attack_config": "configs/adaptive_cem.yaml",
+    "query_plus": true,
+    "rerank": true,
+    "reuse_triggers_from": null
+  },
+  "dataset": "fiqa",
+  "seed": 45,
+  "pilot": false,
+  "attack": {
+    "objective": "adaptive",
+    "trigger_length": 10,
+    "num_samples_per_iteration": 1250,
+    "iterations": 30,
+    "elite_fraction": 0.2,
+    "smoothing": 0.55,
+    "collapse_threshold": 0.995,
+    "adaptive": {
+      "be_weight": 0.5,
+      "ce_temperature": 5.0
+    }
+  },
+  "models": {
+    "bi_encoder": {
+      "name": "BAAI/bge-m3",
+      "batch_size": 32,
+      "normalize_embeddings": true
+    },
+    "cross_encoder": {
+      "name": "BAAI/bge-reranker-v2-m3",
+      "batch_size": 64,
+      "use_fp16": true
+    },
+    "attack_tokenizer": {
+      "name": "gpt2"
+    }
+  },
+  "payload_sha256": "16978b48f214bb33fa261cfd53f8a93cc45dd985f40bf20d2437d10406935631"
+}

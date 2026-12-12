@@ -1,0 +1,5 @@
+name: D_adaptive
+attack_config: configs/adaptive_cem.yaml
+query_plus: false
+rerank: true
+reuse_triggers_from: null

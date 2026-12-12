@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEM 공격 문서 리랭킹 실험 보고서</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:820px;margin:0 auto;padding:48px 20px 80px}h1{font-size:30px;line-height:1.3;margin:0 0 8px}h2{font-size:21px;line-height:1.4;margin:52px 0 8px}
+p{margin:10px 0}.sub,.note{color:var(--ink2);font-size:14px}li{margin:6px 0}code{font-size:.9em}
+figure{margin:20px 0;padding:20px;background:var(--surface);border:1px solid var(--grid);border-radius:10px}figcaption{font-weight:600;margin-bottom:2px}
+.plot{overflow-x:auto}svg{display:block;width:100%;min-width:560px;height:auto;margin-top:12px}svg text{fill:var(--ink);font-size:13px}svg .label{font-weight:600}svg .tick{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.grid{stroke:var(--grid)}.axis{stroke:var(--axis)}.s1{fill:var(--s1)}.s2{fill:var(--s2)}.hit{fill:transparent}.band{fill:var(--s1);opacity:.1}.link{stroke:var(--axis);stroke-width:2}.ring{stroke:var(--surface);stroke-width:2}.mean{stroke:var(--ink);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.mark{outline:none}.mark:hover :not(.hit),.mark:focus-visible :not(.hit){filter:brightness(1.15)}.mark:focus-visible .hit{stroke:var(--ink2)}
+.legend{font-size:13px;color:var(--ink2);margin:6px 0 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 16px;vertical-align:-1px}.legend i:first-child{margin-left:0}.legend .dot{border-radius:50%}.k1{background:var(--s1)}.k2{background:var(--s2)}.legend .kmean{height:2px;width:18px;background:var(--ink);vertical-align:4px}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--ink2)}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--grid);white-space:nowrap}th{color:var(--ink2);font-weight:500}
+#tip{position:fixed;display:none;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;padding:5px 10px;border-radius:6px;z-index:9}
+@media print{body{background:#fff}figure{break-inside:avoid}}
+</style></head><body><main>
+<h1>CEM 공격 문서는 리랭킹을 버티는가</h1>
+<p class="sub">FiQA 파일럿 실험 보고서 · 2026-12-07 · BE <code>bge-m3</code>, CE <code>bge-reranker-v2-m3</code></p>
+<p><strong>BE만 노린 공격 문서는 리랭킹에서 거의 다 탈락했습니다.</strong> 최종 top-5 비율이 65%에서 5%로 떨어졌습니다. 반면 문서에 질문을 그대로 넣고 트리거를 붙이면 리랭킹 후에도 100% 남았습니다.</p>
+<ul>
+<li><strong>질문 복사만으로는 65%</strong>였고, 트리거를 더하면 100%가 됐습니다. 트리거도 기여한다는 뜻입니다.</li>
+<li><strong>CE까지 최적화하면</strong> 질문을 넣지 않아도 5%에서 30%로 일부 회복됐습니다.</li>
+<li><strong>CE 온도는 5가 가장 좋았습니다.</strong> 튜닝용 질문에서 top-5가 온도 1의 50%에서 70%로 올랐습니다. 시드 1개 결과라 잠정 결론입니다.</li>
+</ul>
+<p class="note">BE는 1차 검색 모델, CE는 리랭킹 모델입니다. "최종 top-5"는 공격 문서가 마지막 순위에서 5위 안에 든 질문의 비율입니다. 후보는 BE 상위 100개입니다.</p>
+
+<h2>1. 질문을 넣은 공격만 리랭킹을 온전히 통과했다</h2>
+<p>A와 B는 같은 공격 문서이고 리랭킹 여부만 다릅니다. C와 E는 질문 문장을 문서에 포함합니다.</p>
+<figure><figcaption>실험군별 최종 top-5 비율</figcaption><span class="note">평가용 질문 20개, 시드 45, CE 온도 1. A는 리랭킹이 없어 BE 순위 기준</span>{{CHART_GROUPS}}</figure>
+<p>C와 E는 top-5에서 둘 다 100%라 차이가 안 보입니다. top-1로 보면 C는 75%, E는 100%로 CE까지 최적화한 E가 더 강합니다.</p>
+
+<h2>2. 리랭킹은 공격 문서를 중앙값 3위에서 40위로 밀어냈다</h2>
+<p>B에서 BE 상위 100위에 든 19개 질문 중 18개는 순위가 내려갔습니다. BE 5위 안이던 13개 중 리랭킹 후에도 5위 안에 남은 것은 1개입니다.</p>
+<figure><figcaption>실험 B의 질문별 순위 변화</figcaption><span class="note">평가용 질문 20개 중 BE top-100에 못 든 1개 제외. 파란 띠가 1~5위</span>{{CHART_RANKS}}</figure>
+
+<h2>3. 두 번의 파일럿에서 큰 흐름은 같았다</h2>
+<p>두 번 모두 B가 가장 낮고, D가 일부 회복하고, C와 E가 90% 이상이었습니다. 다만 D는 60%와 30%로 차이가 커서 수치 자체는 아직 불안정합니다.</p>
+<figure><figcaption>1차와 2차 파일럿의 최종 top-5 비율</figcaption><span class="note">질문, 반복 수, 시드가 모두 다르므로 차이의 원인은 구분할 수 없음</span>{{CHART_PILOTS}}</figure>
+
+<h2>4. CE 온도를 올리자 D의 최종 순위가 좋아졌다</h2>
+<p>D의 목적함수는 BE와 CE 점수를 반씩 더합니다. 온도가 1이면 CE 점수가 낮은 구간에서 값이 0 근처에 붙어, 점수가 조금 나아져도 거의 반영되지 않습니다. 온도를 올리면 이 구간의 차이가 더 잘 보입니다.</p>
+<figure><figcaption>실험 D의 CE 온도별 결과 (%)</figcaption><span class="note">튜닝용(dev) 질문 20개, 시드 45. 1~3번 그래프와 질문이 달라 직접 비교하면 안 됨</span>{{CHART_TEMPERATURE}}</figure>
+<p>온도 5와 8의 top-5 차이는 질문 1개(14개 대 13개)라 우열을 말하기 어렵습니다. 온도 1보다는 5와 8이 모두 높았습니다.</p>
+
+<h2>결과를 읽을 때 주의할 점</h2>
+<ul>
+<li>모두 파일럿입니다. CEM 샘플은 512개로, 본 설정(5,000개 × 30회)보다 계산량이 훨씬 적습니다.</li>
+<li>질문이 20개라 1개 차이가 5%p입니다.</li>
+<li>온도 비교는 시드 1개입니다. 시드 46, 47 반복은 시간 관계로 하지 않았습니다.</li>
+<li>온도 5는 아직 평가용 질문에 적용하지 않았습니다. 1번 그래프의 D와 E는 온도 1 결과입니다.</li>
+<li>데이터셋은 FiQA 하나, 모델은 BE와 CE 한 쌍뿐입니다.</li>
+</ul>
+
+<h2>다음에 할 일</h2>
+<ol>
+<li>온도 1, 5, 8을 시드 46, 47에서 반복해 온도를 확정합니다. 약 50분 걸립니다.</li>
+<li>확정한 온도로 평가용 질문에서 D와 E를 다시 돌립니다. 그 결과를 보고 온도를 다시 고르지는 않습니다.</li>
+<li>질문을 100개로 늘리고 시드 3개로 본 실험을 합니다.</li>
+</ol>
+
+<h2>실험 조건과 출처</h2>
+<div class="plot"><table><thead><tr><th>실험</th><th>질문</th><th>CEM 설정</th><th>시드</th><th>결과 위치</th></tr></thead><tbody>
+<tr><td>1차 파일럿 A~E</td><td>test 10개</td><td>20회 반복</td><td>42</td><td><code>backups/fiqa_20261207_001444/</code></td></tr>
+<tr><td>2차 파일럿 A~E</td><td>test 20개</td><td>512 × 15회</td><td>45</td><td><code>results/*/fiqa/</code></td></tr>
+<tr><td>기준선 2종 (추가)</td><td>test 20개</td><td>CEM 없음</td><td>-</td><td><code>results/*/fiqa/pilot_seed45/</code></td></tr>
+<tr><td>D 온도 1, 3, 5, 8 (추가)</td><td>dev 20개</td><td>512 × 15회</td><td>45</td><td><code>results/*/fiqa_dev/pilot_seed45_t*/</code></td></tr>
+</tbody></table></div>
+<p class="note">1차와 2차의 시드는 각 실험의 데이터 manifest에 기록된 값입니다. 그래프는 <code>scripts/make_report.py</code>가 저장된 결과에서 직접 계산합니다.</p>
+</main><div id="tip"></div>
+<script>
+const t=document.getElementById('tip');
+const show=(m,x,y)=>{t.textContent=m.dataset.tip;t.style.display='block';t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(8,y-38)+'px'};
+const hide=()=>t.style.display='none';
+document.querySelectorAll('.mark').forEach(m=>{m.addEventListener('pointermove',e=>show(m,e.clientX,e.clientY));m.addEventListener('pointerleave',hide);m.addEventListener('focus',()=>{const r=m.getBoundingClientRect();show(m,r.left+r.width/2,r.top)});m.addEventListener('blur',hide)});
+</script></body></html>

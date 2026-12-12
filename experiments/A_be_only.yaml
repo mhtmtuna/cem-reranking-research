@@ -1,0 +1,5 @@
+name: A_be_only
+attack_config: configs/original_cem.yaml
+query_plus: false
+rerank: false
+reuse_triggers_from: null

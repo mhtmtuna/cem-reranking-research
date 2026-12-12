@@ -1,0 +1,5 @@
+name: baseline_queryplus
+attack_config: null
+query_plus: true
+rerank: true
+reuse_triggers_from: null

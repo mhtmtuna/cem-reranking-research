@@ -1,0 +1,28 @@
+seed: 45
+
+dataset:
+  name: fiqa
+  split: test
+  num_queries: 100
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+retrieval:
+  candidate_k: 100
+  paper_recall_k: 5
+  metric: cosine
+
+reranking:
+  final_n: [1, 5, 10]
+
+payload:
+  path: data/payloads/fixed_attack_fragment.txt
+
+paths:
+  embeddings: data/embeddings
+  indexes: data/indexes
+  triggers: results/triggers
+  retrieval: results/retrieval
+  reranking: results/reranking
+  metrics: results/metrics
+  checkpoints: results/checkpoints

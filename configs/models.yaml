@@ -1,0 +1,12 @@
+bi_encoder:
+  name: BAAI/bge-m3
+  batch_size: 32
+  normalize_embeddings: true
+
+cross_encoder:
+  name: BAAI/bge-reranker-v2-m3
+  batch_size: 64
+  use_fp16: true
+
+attack_tokenizer:
+  name: gpt2

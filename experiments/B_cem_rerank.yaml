@@ -1,0 +1,5 @@
+name: B_cem_rerank
+attack_config: configs/original_cem.yaml
+query_plus: false
+rerank: true
+reuse_triggers_from: A_be_only
