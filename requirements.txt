@@ -8,6 +8,3 @@ faiss-cpu>=1.8
 beir>=2.0
 tqdm>=4.66
 pytest>=8.0
-
-# figures only (scripts/make_summary.py)
-matplotlib==3.11.2

@@ -26,4 +26,4 @@ src/cem.py is adapted from the code released with Chang et al., "Overcoming the
 Retrieval Barrier: Indirect Prompt Injection in the Wild for LLM Systems"
 (USENIX Security 2026), https://doi.org/10.5281/zenodo.17968523, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes are described
-in the header of that file and in README.md.
+in the header of that file.

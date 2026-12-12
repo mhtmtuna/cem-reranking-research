@@ -40,3 +40,18 @@ results/.run_main.lock
 # Reports: the 100-query report and templates are kept.
 reports/*.pptx
 reports/report.html
+
+# Local only: notes, reports and tools not needed to verify the results
+AGENTS.md
+docs/
+tools/
+reports/
+scripts/make_report.py
+scripts/make_main_report.py
+scripts/make_summary.py
+results/*/fiqa/pilot_seed45/
+results/*/fiqa/*.csv
+results/*/fiqa/*.jsonl
+results/*/fiqa/summary.json
+results/figures/
+results/checkpoints/
