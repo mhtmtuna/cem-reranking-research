@@ -40,6 +40,10 @@ top-5, bootstrap 95% interval over queries:
 | D(w=0.3) − Query+ | +11 pp [+2, +20] |
 | D(w=0.3) − D(w=0.5) | +4 pp [−1, +10] |
 
+Per-query ranks and the metric summary for every run are in `results/ranks/` and
+`results/metrics/`. See [Verify](#verify) to recompute every number from the rank
+tables.
+
 ## Method
 
 Attack document: `trigger || query? || payload`, trigger = 10 GPT-2 tokens
